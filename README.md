@@ -10,3 +10,8 @@ BeforeUse helps households track product quantities, expiry dates, and shopping 
 - Vanilla JavaScript
 - Bootstrap 5 & Bootstrap Icons
 - Chart.js (Admin)
+
+## Pages
+- Landing, Login, Register
+- Dashboard, Products, Product Form, Alerts, Shopping List, Profile
+- Admin Dashboard
