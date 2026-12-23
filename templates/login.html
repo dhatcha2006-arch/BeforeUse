@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign In — BeforeUse</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <link href="../static/css/styles.css" rel="stylesheet" />
+</head>
+<body>
+  <div class="ub-auth-wrapper">
+    <div class="ub-auth-card">
+      <div class="text-center mb-4">
+        <a href="index.html" class="d-inline-flex align-items-center gap-2 text-dark fw-bold fs-5 mb-2">
+          <img src="../static/images/logo.svg" alt="BeforeUse logo" width="32" height="32" />
+          <span>BeforeUse</span>
+        </a>
+        <h1 class="h4 fw-bold mb-1">Welcome back</h1>
+        <p class="text-muted small mb-0">Sign in to manage your household inventory</p>
+      </div>
+
+      <div id="loginAlert" class="alert alert-danger d-none small py-2" role="alert"></div>
+
+      <form id="loginForm" novalidate>
+        <div class="mb-3">
+          <label for="loginEmail" class="form-label">Email address</label>
+          <input type="email" class="form-control" id="loginEmail" required />
+          <div class="invalid-feedback">Please enter a valid email address.</div>
+        </div>
+        <div class="mb-3">
+          <label for="loginPassword" class="form-label">Password</label>
+          <div class="input-group">
+            <input type="password" class="form-control" id="loginPassword" minlength="6" required />
+            <button class="btn btn-light border" type="button" id="toggleLoginPassword" aria-label="Show password">
+              <i class="bi bi-eye"></i>
+            </button>
+            <div class="invalid-feedback">Password must be at least 6 characters.</div>
+          </div>
+        </div>
+        <div class="d-flex justify-content-between align-items-center mb-4">
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox" id="rememberMe" checked />
+            <label class="form-check-label small text-muted" for="rememberMe">Keep me signed in</label>
+          </div>
+          <a href="#" class="small fw-medium" data-bs-toggle="modal" data-bs-target="#forgotPasswordModal">Forgot password?</a>
+        </div>
+        <button type="submit" class="btn btn-primary w-100" id="loginSubmitBtn">
+          <span class="btn-text">Sign in</span>
+        </button>
+      </form>
+
+      <p class="text-center text-muted small mt-4 mb-0">
+        Don't have an account? <a href="register.html" class="fw-medium">Create one</a>
+      </p>
+    </div>
+  </div>
+
+  <!-- Forgot Password Modal -->
+  <div class="modal fade" id="forgotPasswordModal" tabindex="-1" aria-labelledby="forgotPasswordLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-sm">
+      <div class="modal-content">
+        <div class="modal-header border-0 pb-0">
+          <h5 class="modal-title fs-6 fw-semibold" id="forgotPasswordLabel">Reset password</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <form id="forgotPasswordForm" novalidate>
+          <div class="modal-body">
+            <p class="small text-muted mb-3">Enter your account email and we'll send a password reset link.</p>
+            <input type="email" class="form-control" id="resetEmail" required />
+            <div class="invalid-feedback">Please enter a valid email address.</div>
+            <div id="resetSuccess" class="alert alert-success small py-2 mt-2 mb-0 d-none">
+              Reset link sent if an account exists for this email.
+            </div>
+          </div>
+          <div class="modal-footer border-0 pt-0">
+            <button type="button" class="btn btn-light btn-sm" data-bs-dismiss="modal">Close</button>
+            <button type="submit" class="btn btn-primary btn-sm">Send link</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script type="module">
+    import { ApiService } from '../static/js/api.js';
+
+    const form = document.getElementById('loginForm');
+    const alertBox = document.getElementById('loginAlert');
+    const submitBtn = document.getElementById('loginSubmitBtn');
+    const passwordInput = document.getElementById('loginPassword');
+    const togglePasswordBtn = document.getElementById('toggleLoginPassword');
+
+    togglePasswordBtn.addEventListener('click', () => {
+      const isHidden = passwordInput.type === 'password';
+      passwordInput.type = isHidden ? 'text' : 'password';
+      togglePasswordBtn.innerHTML = isHidden ? '<i class="bi bi-eye-slash"></i>' : '<i class="bi bi-eye"></i>';
+    });
+
+    document.getElementById('forgotPasswordForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const resetForm = e.target;
+      if (!resetForm.checkValidity()) {
+        resetForm.classList.add('was-validated');
+        return;
+      }
+      document.getElementById('resetSuccess').classList.remove('d-none');
+    });
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      alertBox.classList.add('d-none');
+
+      if (!form.checkValidity()) {
+        form.classList.add('was-validated');
+        return;
+      }
+
+      const email = document.getElementById('loginEmail').value.trim();
+      const password = document.getElementById('loginPassword').value;
+
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Signing in...';
+
+      try {
+        await ApiService.login(email, password);
+        window.location.href = 'dashboard.html';
+      } catch (err) {
+        alertBox.textContent = err.message || 'Unable to sign in. Please try again.';
+        alertBox.classList.remove('d-none');
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Sign in';
+      }
+    });
+  </script>
+</body>
+</html>
