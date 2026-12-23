@@ -36,12 +36,44 @@
 }
 
 /* Base Typography & Body */
+/* From Uiverse.io by kencode7 - https://uiverse.io/kencode7/perfect-puma-86 */
+/* MIT License, Copyright (c) kencode7 (Kenneth Nwobi) */
 body {
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  background-color: var(--ub-bg);
+  background: linear-gradient(
+      to bottom,
+      #fff 0%,
+      #fff 40%,
+      rgba(255, 255, 255, 0) 100%
+    ),
+    linear-gradient(to right, #d8f3e5, #b7e4cc);
+  background-attachment: fixed;
   color: var(--ub-text);
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
+  position: relative;
+  min-height: 100vh;
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 24 24'%3E%3Cpath d='M4 2l14 10-6 1.5L9 20z' fill='%231F7A4C' stroke='%23ffffff' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E") 4 2, auto;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image: linear-gradient(90deg, #ccc 1px, transparent 1px);
+  background-size: 50px 100%;
+  pointer-events: none;
+  z-index: -1;
+  mask-image: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 1) 0%,
+    rgba(0, 0, 0, 0) 70%
+  );
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 1) 0%,
+    rgba(0, 0, 0, 0) 70%
+  );
 }
 
 h1, h2, h3, h4, h5, h6 {
@@ -64,8 +96,8 @@ a:hover {
   background-color: var(--ub-primary);
   border-color: var(--ub-primary);
   font-weight: 500;
-  border-radius: var(--ub-radius-sm);
-  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  padding: 0.5rem 1.15rem;
 }
 
 .btn-primary:hover,
@@ -79,7 +111,7 @@ a:hover {
   color: var(--ub-primary);
   border-color: var(--ub-primary);
   font-weight: 500;
-  border-radius: var(--ub-radius-sm);
+  border-radius: 999px;
 }
 
 .btn-outline-primary:hover {
@@ -93,7 +125,7 @@ a:hover {
   border-color: var(--ub-border);
   color: var(--ub-text);
   font-weight: 500;
-  border-radius: var(--ub-radius-sm);
+  border-radius: 999px;
 }
 
 .btn-light:hover {
@@ -103,24 +135,54 @@ a:hover {
 
 .form-control,
 .form-select {
-  border-color: var(--ub-border);
+  background-color: #fbfdfc;
+  border: 1.5px solid var(--ub-border);
   border-radius: var(--ub-radius-sm);
-  padding: 0.55rem 0.85rem;
+  padding: 0.625rem 0.9rem;
   font-size: 0.9375rem;
   color: var(--ub-text);
+  transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+}
+
+.form-control:hover,
+.form-select:hover {
+  border-color: var(--ub-border-strong);
 }
 
 .form-control:focus,
 .form-select:focus {
+  background-color: #ffffff;
+  border-color: var(--ub-primary);
+  box-shadow: 0 0 0 4px rgba(31, 122, 76, 0.12);
+}
+
+.form-check-input:checked {
+  background-color: var(--ub-primary);
+  border-color: var(--ub-primary);
+}
+
+.form-check-input:focus {
   border-color: var(--ub-primary);
   box-shadow: 0 0 0 3px rgba(31, 122, 76, 0.14);
 }
 
-.form-label {
-  font-weight: 500;
-  font-size: 0.875rem;
+.input-group .btn-light {
+  border: 1.5px solid var(--ub-border);
+  border-left: none;
+  background-color: #fbfdfc;
+  color: var(--ub-text-muted);
+}
+
+.input-group .btn-light:hover {
+  background-color: var(--ub-bg);
   color: var(--ub-text);
-  margin-bottom: 0.375rem;
+}
+
+.form-label {
+  font-weight: 600;
+  font-size: 0.84rem;
+  color: var(--ub-text);
+  margin-bottom: 0.4rem;
 }
 
 /* Cards */
@@ -152,7 +214,7 @@ a:hover {
 
 .ub-sidebar {
   width: var(--ub-sidebar-width);
-  background-color: var(--ub-surface);
+  background-color: #f3f6f4;
   border-right: 1px solid var(--ub-border);
   display: flex;
   flex-direction: column;
@@ -232,6 +294,7 @@ a:hover {
   display: flex;
   flex-direction: column;
   min-width: 0;
+  background-color: #ffffff;
 }
 
 .ub-topbar {
@@ -279,29 +342,34 @@ a:hover {
   }
 }
 
-/* Stat Cards */
+/* Stat Cards — Clean Indie SaaS Metric Style */
 .ub-stat-card {
   background-color: var(--ub-surface);
   border: 1px solid var(--ub-border);
   border-radius: var(--ub-radius);
-  padding: 1.15rem 1.25rem;
-  box-shadow: var(--ub-shadow-xs);
+  padding: 1rem 1.25rem;
+  box-shadow: none;
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   justify-content: space-between;
   gap: 1rem;
+  animation: ubFadeUp 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
 }
 
 .ub-stat-label {
-  font-size: 0.8125rem;
-  font-weight: 500;
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
   color: var(--ub-text-muted);
-  margin-bottom: 0.35rem;
+  margin-bottom: 0.25rem;
 }
 
 .ub-stat-value {
-  font-size: 1.75rem;
+  font-size: 1.65rem;
   font-weight: 700;
+  font-variant-numeric: tabular-nums;
   line-height: 1.2;
   color: var(--ub-text);
 }
@@ -428,22 +496,193 @@ a:hover {
   align-items: center;
   justify-content: center;
   padding: 2rem 1rem;
-  background-color: var(--ub-bg);
+  background-color: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
 }
 
-.ub-auth-card {
+/* From Uiverse.io by akshat-patel28 - https://uiverse.io/akshat-patel28/rare-cobra-61 */
+/* MIT License, Copyright (c) akshat-patel28 (Akshat Patel) */
+.ub-uiverse-form-container {
   width: 100%;
-  max-width: 420px;
-  background-color: var(--ub-surface);
-  border: 1px solid var(--ub-border);
-  border-radius: var(--ub-radius-lg);
-  box-shadow: var(--ub-shadow-md);
-  padding: 2rem;
+  max-width: 390px;
+  background-color: #fff;
+  border: 1.5px solid rgba(31, 122, 76, 0.35);
+  box-shadow: 0 8px 32px rgba(31, 122, 76, 0.18), 0 0 0 6px rgba(223, 242, 231, 0.75);
+  border-radius: 14px;
+  box-sizing: border-box;
+  padding: 28px 30px;
+}
+
+.ub-uiverse-title {
+  text-align: center;
+  margin: 6px 0 22px 0;
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--ub-text);
+}
+
+.ub-uiverse-form {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+/* From Uiverse.io by Praashoo7 - https://uiverse.io/Praashoo7/tame-sloth-39 */
+/* MIT License, Copyright (c) Praashoo7 (Prashant) */
+.ub-uiverse-input {
+  width: 100%;
+  border: none;
+  outline: none !important;
+  border-radius: 15px;
+  padding: 0.85em 1em;
+  background-color: #dff2e7;
+  box-shadow: inset 2px 5px 10px rgba(31, 122, 76, 0.22);
+  box-sizing: border-box;
+  font-size: 0.92rem;
+  transition: 300ms ease-in-out;
+}
+
+.ub-uiverse-input:focus {
+  background-color: white;
+  transform: scale(1.05);
+  box-shadow: 13px 13px 100px #969696, -13px -13px 100px #ffffff;
+}
+
+.ub-uiverse-pw-wrap {
+  position: relative;
+}
+
+.ub-uiverse-pw-wrap .ub-uiverse-input {
+  padding-right: 44px;
+}
+
+.ub-uiverse-pw-toggle {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: transparent;
+  border: none;
+  color: #747474;
+  cursor: pointer;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+}
+
+.ub-uiverse-pw-toggle:hover {
+  color: var(--ub-text);
+}
+
+.ub-uiverse-page-link {
+  margin: 0;
+  text-align: end;
+  color: #747474;
+}
+
+.ub-uiverse-page-link-label {
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: #747474;
+}
+
+.ub-uiverse-page-link-label:hover {
+  color: #000;
+}
+
+.ub-uiverse-btn {
+  padding: 11px 15px;
+  border-radius: 20px;
+  border: 0 !important;
+  outline: 0 !important;
+  background: var(--ub-primary);
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: rgba(0, 0, 0, 0.2) 0px 3px 8px;
+  transition: background-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.ub-uiverse-btn:hover {
+  background: var(--ub-primary-hover);
+}
+
+.ub-uiverse-btn:active {
+  box-shadow: none;
+}
+
+.ub-uiverse-signup-label {
+  margin: 0;
+  font-size: 12px;
+  color: #747474;
+  text-align: center;
+}
+
+.ub-uiverse-signup-link {
+  margin-left: 4px;
+  font-size: 12px;
+  text-decoration: underline;
+  text-decoration-color: var(--ub-primary);
+  color: var(--ub-primary);
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.ub-uiverse-buttons-container {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  margin-top: 18px;
+  gap: 12px;
+}
+
+.ub-uiverse-apple-btn,
+.ub-uiverse-google-btn {
+  border-radius: 20px;
+  box-sizing: border-box;
+  padding: 10px 15px;
+  box-shadow: rgba(0, 0, 0, 0.08) 0px 4px 14px 0px,
+    rgba(0, 0, 0, 0.06) 0px 0px 0px 1px;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 13px;
+  font-weight: 500;
+  gap: 8px;
+  background-color: #fff;
+  transition: transform 0.12s ease;
+}
+
+.ub-uiverse-apple-btn:active,
+.ub-uiverse-google-btn:active {
+  transform: scale(0.99);
+}
+
+.ub-uiverse-apple-btn {
+  background-color: #000;
+  color: #fff;
+  border: 2px solid #000;
+}
+
+.ub-uiverse-google-btn {
+  border: 1.5px solid #cbd5e1;
+  color: var(--ub-text);
+}
+
+.ub-uiverse-social-icon {
+  font-size: 18px;
 }
 
 /* Landing Page */
 .ub-landing-hero {
-  background-color: var(--ub-surface);
+  background-color: transparent;
   border-bottom: 1px solid var(--ub-border);
   padding: 4.5rem 0 4rem;
 }
@@ -461,7 +700,99 @@ a:hover {
   margin-bottom: 1rem;
 }
 
-/* Avatar */
+/* From Uiverse.io by Smit-Prajapati - https://uiverse.io/Smit-Prajapati/chatty-pug-36 */
+/* MIT License, Copyright (c) Smit-Prajapati (Smit Prajapati) */
+.ub-logo-orb {
+  background: none;
+  border: none;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+.ub-logo-orb .ub-bloom-container {
+  position: relative;
+  transition: all 0.2s ease-in-out;
+}
+
+.ub-logo-orb .ub-orb-main {
+  width: 38px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  overflow: hidden;
+  position: relative;
+  display: grid;
+  place-content: center;
+  border-right: 2px solid white;
+  border-left: 2px solid rgba(128, 128, 128, 0.18);
+  transform: rotate(-45deg);
+  transition: all 0.5s ease-in-out;
+}
+
+.ub-logo-orb .ub-orb-inner {
+  height: 24px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  position: relative;
+  box-shadow: rgba(31, 122, 76, 0.45) -4px 2px 6px 0px;
+  transition: all 0.5s ease-in-out;
+}
+
+.ub-logo-orb .ub-orb-inner .ub-orb-back {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: linear-gradient(60deg, #165c38 0%, #6ee7b7 100%);
+}
+
+.ub-logo-orb .ub-orb-inner .ub-orb-front {
+  position: absolute;
+  inset: 2px;
+  border-radius: 50%;
+  background: linear-gradient(60deg, #1f7a4c 0%, #34d399 100%);
+  display: grid;
+  place-content: center;
+}
+
+.ub-logo-orb .ub-orb-inner .ub-orb-front .ub-orb-svg {
+  fill: #ffffff;
+  opacity: 0.85;
+  width: 14px;
+  aspect-ratio: 1;
+  transform: rotate(45deg);
+  transition: all 0.2s ease-in;
+}
+
+.ub-logo-orb .ub-orb-glass {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.85) 100%);
+  transform: translate(0%, -50%) rotate(0deg);
+  transform-origin: bottom center;
+  transition: all 0.5s ease-in-out;
+}
+
+.ub-logo-orb .ub-bloom-container:hover {
+  transform: scale(1.1);
+}
+
+.ub-logo-orb .ub-bloom-container:hover .ub-orb-glass {
+  transform: translate(0%, -40%);
+}
+
+.ub-logo-orb .ub-bloom-container:hover .ub-orb-svg {
+  opacity: 1;
+  filter: drop-shadow(0 0 6px white);
+}
+
+.ub-logo-orb .ub-bloom-container:active {
+  transform: scale(0.85);
+}
+
+.ub-logo-orb .ub-bloom-container:active .ub-orb-inner {
+  transform: scale(1.15);
+}
 .ub-avatar {
   width: 34px;
   height: 34px;
@@ -473,4 +804,117 @@ a:hover {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+}
+
+/* Subtle Page & Component Animations */
+@keyframes ubFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(22px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes ubSlideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.ub-page-body,
+.ub-uiverse-form-container,
+.ub-landing-hero {
+  animation: ubFadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.ub-stat-card {
+  animation: ubFadeUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.row > div:nth-child(1) .ub-stat-card { animation-delay: 0.05s; }
+.row > div:nth-child(2) .ub-stat-card { animation-delay: 0.12s; }
+.row > div:nth-child(3) .ub-stat-card { animation-delay: 0.19s; }
+.row > div:nth-child(4) .ub-stat-card { animation-delay: 0.26s; }
+
+.ub-card {
+  animation: ubFadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+}
+
+.ub-stat-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--ub-shadow-md);
+  border-color: var(--ub-primary-light);
+}
+
+.ub-stat-icon,
+.ub-feature-icon {
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ub-stat-card:hover .ub-stat-icon,
+.ub-card:hover .ub-feature-icon {
+  transform: scale(1.12) rotate(5deg);
+}
+
+.ub-nav-link {
+  transition: background-color 0.18s ease, color 0.18s ease, transform 0.18s ease;
+}
+
+.ub-nav-link:hover {
+  transform: translateX(4px);
+}
+
+.ub-table tbody tr {
+  transition: background-color 0.18s ease, transform 0.18s ease;
+}
+
+.ub-table tbody tr:hover {
+  background-color: var(--ub-primary-subtle);
+}
+
+.btn {
+  border-radius: 999px;
+  box-shadow: 0 4px 14px rgba(31, 122, 76, 0.16), 0 0 0 4px rgba(223, 242, 231, 0.65);
+  transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.18s ease, background-color 0.18s ease, border-color 0.18s ease;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(31, 122, 76, 0.24);
+}
+
+/* From Uiverse.io by Codecite - https://uiverse.io/Codecite/modern-pig-84 */
+/* MIT License, Copyright (c) Codecite ( Codecite) */
+.ub-uiverse-submit-btn {
+  transition: all 0.3s ease-in-out;
+  width: 100%;
+  height: 48px;
+  border-radius: 50px;
+  background-image: linear-gradient(135deg, #2d8a5b 0%, #1f7a4c 100%);
+  box-shadow: 0 10px 22px -4px rgba(31, 122, 76, 0.38), 0 0 0 5px rgba(223, 242, 231, 0.8);
+  outline: none;
+  cursor: pointer;
+  border: none;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: white;
+}
+
+.ub-uiverse-submit-btn:hover {
+  transform: translateY(3px);
+  box-shadow: none;
+}
+
+.ub-uiverse-submit-btn:active {
+  opacity: 0.5;
 }
