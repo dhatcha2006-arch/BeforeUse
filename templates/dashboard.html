@@ -16,7 +16,21 @@
     <!-- Sidebar -->
     <aside class="ub-sidebar" id="ubSidebar">
       <a href="dashboard.html" class="ub-sidebar-brand">
-        <img src="../static/images/logo.svg" alt="BeforeUse" width="28" height="28" />
+        <span class="ub-logo-orb">
+          <span class="ub-bloom-container">
+            <span class="ub-orb-main">
+              <span class="ub-orb-inner">
+                <span class="ub-orb-back"></span>
+                <span class="ub-orb-front">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="ub-orb-svg" viewBox="0 0 512 512">
+                    <path d="M459.37 151.716c.325 4.548.325 9.097.325 13.645 0 138.72-105.583 298.558-298.558 298.558-59.452 0-114.68-17.219-161.137-47.106 8.447.974 16.568 1.299 25.34 1.299 49.055 0 94.213-16.568 130.274-44.832-46.132-.975-84.792-31.188-98.112-72.772 6.498.974 12.995 1.624 19.818 1.624 9.421 0 18.843-1.3 27.614-3.573-48.081-9.747-84.143-51.98-84.143-102.985v-1.299c13.969 7.797 30.214 12.67 47.431 13.319-28.264-18.843-46.781-51.005-46.781-87.391 0-19.492 5.197-37.36 14.294-52.954 51.655 63.675 129.3 105.258 216.365 109.807-1.624-7.797-2.599-15.918-2.599-24.04 0-57.828 46.782-104.934 104.934-104.934 30.213 0 57.502 12.67 76.67 33.137 23.715-4.548 46.456-13.32 66.599-25.34-7.798 24.366-24.366 44.833-46.132 57.827 21.117-2.273 41.584-8.122 60.426-16.243-14.292 20.791-32.161 39.308-52.628 54.253z"></path>
+                  </svg>
+                </span>
+              </span>
+              <span class="ub-orb-glass"></span>
+            </span>
+          </span>
+        </span>
         <span>BeforeUse</span>
       </a>
       <nav class="ub-sidebar-nav">
@@ -70,42 +84,51 @@
       </header>
 
       <main class="ub-page-body">
-        <!-- Stats Row -->
+        <!-- Greeting Header -->
+        <div class="ub-card p-3 mb-4 d-flex flex-wrap align-items-center justify-content-between gap-3">
+          <div>
+            <h2 class="h5 fw-bold mb-1">Hey <span id="ubGreetingName">there</span> — <span class="fw-normal text-muted">here's what's happening in your household today</span></h2>
+            <p class="small text-muted mb-0">Keep track of your pantry, fridge, and essentials before they expire.</p>
+          </div>
+          <img src="../static/images/pantry-illustration.jpg" alt="Household Pantry" class="rounded-3 border d-none d-md-block" style="height: 68px; width: 110px; object-fit: cover;" />
+        </div>
+
+        <!-- 4-Column KPI Row -->
         <div class="row g-3 mb-4">
           <div class="col-sm-6 col-xl-3">
-            <div class="ub-stat-card">
-              <div>
-                <div class="ub-stat-label">Total Products</div>
-                <div class="ub-stat-value" id="statTotal">—</div>
+            <div class="ub-card p-3">
+              <div class="text-muted small fw-medium mb-2">TOTAL PRODUCTS</div>
+              <div class="d-flex align-items-baseline justify-content-between">
+                <div class="fs-3 fw-bold" style="font-variant-numeric: tabular-nums;" id="statTotal">—</div>
+                <span class="small fw-semibold text-success">Tracked</span>
               </div>
-              <div class="ub-stat-icon primary"><i class="bi bi-box-seam"></i></div>
             </div>
           </div>
           <div class="col-sm-6 col-xl-3">
-            <div class="ub-stat-card">
-              <div>
-                <div class="ub-stat-label">Expiring Soon (7d)</div>
-                <div class="ub-stat-value" id="statExpiring">—</div>
+            <div class="ub-card p-3">
+              <div class="text-muted small fw-medium mb-2">EXPIRING SOON (7D)</div>
+              <div class="d-flex align-items-baseline justify-content-between">
+                <div class="fs-3 fw-bold" style="font-variant-numeric: tabular-nums;" id="statExpiring">—</div>
+                <span class="small fw-semibold text-warning">Attention</span>
               </div>
-              <div class="ub-stat-icon warning"><i class="bi bi-clock-history"></i></div>
             </div>
           </div>
           <div class="col-sm-6 col-xl-3">
-            <div class="ub-stat-card">
-              <div>
-                <div class="ub-stat-label">Expired Products</div>
-                <div class="ub-stat-value" id="statExpired">—</div>
+            <div class="ub-card p-3">
+              <div class="text-muted small fw-medium mb-2">EXPIRED PRODUCTS</div>
+              <div class="d-flex align-items-baseline justify-content-between">
+                <div class="fs-3 fw-bold" style="font-variant-numeric: tabular-nums;" id="statExpired">—</div>
+                <span class="small fw-semibold text-danger">Action</span>
               </div>
-              <div class="ub-stat-icon danger"><i class="bi bi-exclamation-octagon"></i></div>
             </div>
           </div>
           <div class="col-sm-6 col-xl-3">
-            <div class="ub-stat-card">
-              <div>
-                <div class="ub-stat-label">Low-Stock Items</div>
-                <div class="ub-stat-value" id="statLowStock">—</div>
+            <div class="ub-card p-3">
+              <div class="text-muted small fw-medium mb-2">LOW-STOCK ITEMS</div>
+              <div class="d-flex align-items-baseline justify-content-between">
+                <div class="fs-3 fw-bold" style="font-variant-numeric: tabular-nums;" id="statLowStock">—</div>
+                <span class="small fw-semibold text-muted">Restock</span>
               </div>
-              <div class="ub-stat-icon info"><i class="bi bi-arrow-down-circle"></i></div>
             </div>
           </div>
         </div>
@@ -174,6 +197,11 @@
     import { initAppShell, getExpiryBadge, formatDate, escapeHtml, getDaysUntilExpiry } from '../static/js/app.js';
 
     initAppShell('dashboard');
+
+    const storedUser = JSON.parse(localStorage.getItem('ub_user_v1') || 'null');
+    if (storedUser && storedUser.name) {
+      document.getElementById('ubGreetingName').textContent = storedUser.name.split(' ')[0];
+    }
 
     async function loadDashboard() {
       try {
