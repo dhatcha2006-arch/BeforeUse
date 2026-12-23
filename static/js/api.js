@@ -138,9 +138,9 @@ function getDefaultShoppingList() {
 function getDefaultUser() {
   return {
     id: 1,
-    name: 'Clara Bennett',
-    email: 'clara.bennett@example.com',
-    householdName: 'Bennett Household',
+    name: 'Karthik Subramanian',
+    email: 'karthik.s@gmail.com',
+    householdName: 'Subramanian Home',
     expiryAlertDays: 7,
     emailNotifications: true
   };
