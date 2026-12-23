@@ -15,3 +15,6 @@ BeforeUse helps households track product quantities, expiry dates, and shopping 
 - Landing, Login, Register
 - Dashboard, Products, Product Form, Alerts, Shopping List, Profile
 - Admin Dashboard
+
+## API Integration
+Set `USE_MOCK_API = false` in `static/js/api.js` to connect to Flask REST APIs.
