@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard — BeforeUse</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <link href="../static/css/styles.css" rel="stylesheet" />
+</head>
+<body>
+  <div class="ub-app-wrapper">
+    <!-- Sidebar -->
+    <aside class="ub-sidebar" id="ubSidebar">
+      <a href="admin.html" class="ub-sidebar-brand">
+        <span class="ub-logo-orb">
+          <span class="ub-bloom-container">
+            <span class="ub-orb-main">
+              <span class="ub-orb-inner">
+                <span class="ub-orb-back"></span>
+                <span class="ub-orb-front">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="ub-orb-svg" viewBox="0 0 512 512">
+                    <path d="M459.37 151.716c.325 4.548.325 9.097.325 13.645 0 138.72-105.583 298.558-298.558 298.558-59.452 0-114.68-17.219-161.137-47.106 8.447.974 16.568 1.299 25.34 1.299 49.055 0 94.213-16.568 130.274-44.832-46.132-.975-84.792-31.188-98.112-72.772 6.498.974 12.995 1.624 19.818 1.624 9.421 0 18.843-1.3 27.614-3.573-48.081-9.747-84.143-51.98-84.143-102.985v-1.299c13.969 7.797 30.214 12.67 47.431 13.319-28.264-18.843-46.781-51.005-46.781-87.391 0-19.492 5.197-37.36 14.294-52.954 51.655 63.675 129.3 105.258 216.365 109.807-1.624-7.797-2.599-15.918-2.599-24.04 0-57.828 46.782-104.934 104.934-104.934 30.213 0 57.502 12.67 76.67 33.137 23.715-4.548 46.456-13.32 66.599-25.34-7.798 24.366-24.366 44.833-46.132 57.827 21.117-2.273 41.584-8.122 60.426-16.243-14.292 20.791-32.161 39.308-52.628 54.253z"></path>
+                  </svg>
+                </span>
+              </span>
+              <span class="ub-orb-glass"></span>
+            </span>
+          </span>
+        </span>
+        <span>BeforeUse <small class="text-muted fw-normal fs-6">Admin</small></span>
+      </a>
+      <nav class="ub-sidebar-nav">
+        <div class="ub-nav-section-label">Administration</div>
+        <a href="#overview" class="ub-nav-link active" data-tab="overviewTab"><i class="bi bi-speedometer2"></i><span>Overview</span></a>
+        <a href="#users" class="ub-nav-link" data-tab="usersTab"><i class="bi bi-people"></i><span>User Management</span></a>
+      </nav>
+      <div class="ub-sidebar-footer d-flex align-items-center justify-content-between gap-2">
+        <div class="d-flex align-items-center gap-2 text-dark text-truncate">
+          <div class="ub-avatar">AD</div>
+          <div class="small text-truncate">
+            <div class="fw-semibold text-truncate">System Admin</div>
+            <div class="text-muted" style="font-size: 0.75rem;">admin@beforeuse.app</div>
+          </div>
+        </div>
+        <button type="button" class="btn btn-light btn-sm text-danger flex-shrink-0" id="adminLogoutBtn" title="Sign out" aria-label="Sign out">
+          <i class="bi bi-box-arrow-right"></i>
+        </button>
+      </div>
+    </aside>
+    <div class="ub-sidebar-backdrop" id="ubSidebarBackdrop"></div>
+
+    <!-- Main Content -->
+    <div class="ub-main-content">
+      <header class="ub-topbar">
+        <div class="d-flex align-items-center gap-3">
+          <button class="btn btn-light btn-sm d-lg-none" id="ubSidebarToggle" aria-label="Toggle menu">
+            <i class="bi bi-list fs-5"></i>
+          </button>
+          <h1 class="h5 mb-0 fw-semibold">Admin Dashboard</h1>
+        </div>
+        <div class="d-flex align-items-center gap-2">
+          <span class="ub-badge ub-badge-success"><i class="bi bi-shield-check"></i> Admin Mode</span>
+        </div>
+      </header>
+
+      <main class="ub-page-body">
+        <!-- Overview Tab -->
+        <div id="overviewTab">
+          <!-- Greeting Header -->
+          <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+            <div>
+              <h2 class="h5 fw-bold mb-1">Hey Admin — <span class="fw-normal text-muted">here's what's happening with BeforeUse today</span></h2>
+            </div>
+          </div>
+
+          <!-- 4-Column KPI Row -->
+          <section id="statsSection" class="row g-3 mb-4">
+            <div class="col-sm-6 col-xl-3">
+              <div class="ub-card p-3">
+                <div class="text-muted small fw-medium mb-2">TOTAL USERS</div>
+                <div class="d-flex align-items-baseline justify-content-between">
+                  <div class="fs-3 fw-bold" style="font-variant-numeric: tabular-nums;" id="statTotalUsers">—</div>
+                  <span class="small fw-semibold text-success">+12%</span>
+                </div>
+              </div>
+            </div>
+            <div class="col-sm-6 col-xl-3">
+              <div class="ub-card p-3">
+                <div class="text-muted small fw-medium mb-2">ACTIVE ACCOUNTS</div>
+                <div class="d-flex align-items-baseline justify-content-between">
+                  <div class="fs-3 fw-bold" style="font-variant-numeric: tabular-nums;" id="statActiveUsers">—</div>
+                  <span class="small fw-semibold text-success">Live</span>
+                </div>
+              </div>
+            </div>
+            <div class="col-sm-6 col-xl-3">
+              <div class="ub-card p-3">
+                <div class="text-muted small fw-medium mb-2">INACTIVE</div>
+                <div class="d-flex align-items-baseline justify-content-between">
+                  <div class="fs-3 fw-bold" style="font-variant-numeric: tabular-nums;" id="statInactiveUsers">—</div>
+                  <span class="small fw-semibold text-muted">Paused</span>
+                </div>
+              </div>
+            </div>
+            <div class="col-sm-6 col-xl-3">
+              <div class="ub-card p-3">
+                <div class="text-muted small fw-medium mb-2">DAILY USERS</div>
+                <div class="d-flex align-items-baseline justify-content-between">
+                  <div class="fs-3 fw-bold" style="font-variant-numeric: tabular-nums;">38</div>
+                  <span class="small fw-semibold text-success">+11%</span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Daily User Growth Chart -->
+          <section class="ub-card mb-4">
+            <div class="ub-card-header flex-wrap">
+              <div>
+                <h2 class="h6 mb-0 fw-semibold">Daily User Activity</h2>
+                <small class="text-muted">Daily signups &amp; active users (Last 7 Days)</small>
+              </div>
+              <span class="ub-badge ub-badge-success"><i class="bi bi-graph-up-arrow"></i> +12% this week</span>
+            </div>
+            <div class="ub-card-body">
+              <div style="height: 280px;">
+                <canvas id="userGrowthChart"></canvas>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- User Management Tab -->
+        <div id="usersTab" class="d-none">
+          <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+            <div>
+              <h2 class="h5 fw-bold mb-1">User Management</h2>
+              <small class="text-muted">Manage registered household accounts</small>
+            </div>
+            <div class="input-group input-group-sm" style="max-width: 260px;">
+              <span class="input-group-text bg-white border-end-0"><i class="bi bi-search text-muted"></i></span>
+              <input type="search" class="form-control border-start-0" id="userSearchInput" placeholder="Type to search users..." />
+            </div>
+          </div>
+
+          <section id="usersSection" class="ub-card">
+            <div class="table-responsive">
+              <table class="table ub-table">
+                <thead>
+                  <tr>
+                    <th>User</th>
+                    <th>Joined Date</th>
+                    <th>Status</th>
+                    <th class="text-end">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="usersTableBody">
+                  <tr>
+                    <td colspan="4" class="text-center py-4 text-muted">
+                      <div class="spinner-border spinner-border-sm me-2"></div>Loading users...
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- User Details Modal -->
+  <div class="modal fade" id="userDetailsModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title fs-6 fw-semibold">User Details</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body" id="userDetailsBody"></div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-light btn-sm" data-bs-dismiss="modal">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Product Details Modal -->
+  <div class="modal fade" id="productDetailsModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title fs-6 fw-semibold">Product Details</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body" id="productDetailsBody"></div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-light btn-sm" data-bs-dismiss="modal">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <script type="module">
+    import { initAppShell, populateCategorySelect, getExpiryBadge, getDaysUntilExpiry, formatDate, escapeHtml, confirmAction, showToast } from '../static/js/app.js';
+
+    initAppShell('admin');
+
+    function offsetDate(days) {
+      const d = new Date();
+      d.setDate(d.getDate() + days);
+      return d.toISOString().split('T')[0];
+    }
+
+    // Admin API Service (prepared for Flask REST API integration)
+    const AdminApi = {
+      USE_MOCK_API: true,
+      BASE_URL: '/api/v1/admin',
+
+      users: [
+        { id: 'USR-101', name: 'Karthik Subramanian', email: 'karthik.s@gmail.com', household: 'Subramanian Home', joinedDate: offsetDate(-45), status: 'Active' },
+        { id: 'USR-102', name: 'Meenakshi Sundaram', email: 'meenakshi.s@yahoo.com', household: 'Sundaram Family', joinedDate: offsetDate(-28), status: 'Active' },
+        { id: 'USR-103', name: 'Arjun Krishnan', email: 'arjun.k@gmail.com', household: 'Krishnan Residence', joinedDate: offsetDate(-12), status: 'Active' },
+        { id: 'USR-104', name: 'Divya Balasubramanian', email: 'divya.bala@outlook.com', household: 'Bala Household', joinedDate: offsetDate(-5), status: 'Inactive' },
+        { id: 'USR-105', name: 'Senthil Nathan', email: 'senthil.nathan@gmail.com', household: 'Nathan Home', joinedDate: offsetDate(-2), status: 'Active' }
+      ],
+
+      products: [
+        { id: 1, name: 'Organic Whole Milk', category: 'Dairy & Eggs', ownerName: 'Clara Bennett', quantity: 1, unit: 'Litre', minStock: 2, expiryDate: offsetDate(2), addedDate: offsetDate(-6), notes: 'Middle fridge shelf' },
+        { id: 2, name: 'Greek Yogurt (Plain)', category: 'Dairy & Eggs', ownerName: 'Clara Bennett', quantity: 1, unit: 'Tub', minStock: 1, expiryDate: offsetDate(-2), addedDate: offsetDate(-10), notes: 'Check before using' },
+        { id: 3, name: 'Dishwashing Liquid', category: 'Cleaning Supplies', ownerName: 'Daniel Mercer', quantity: 1, unit: 'Bottle', minStock: 2, expiryDate: offsetDate(320), addedDate: offsetDate(-14), notes: 'Under kitchen sink' },
+        { id: 4, name: 'Baby Spinach', category: 'Produce', ownerName: 'Priya Nair', quantity: 150, unit: 'g', minStock: 200, expiryDate: offsetDate(-1), addedDate: offsetDate(-5), notes: 'For salads' },
+        { id: 5, name: 'Basmati Rice', category: 'Pantry & Dry Goods', ownerName: 'Priya Nair', quantity: 3, unit: 'kg', minStock: 1, expiryDate: offsetDate(210), addedDate: offsetDate(-3), notes: 'Airtight jar' },
+        { id: 6, name: 'Hand Soap Refill', category: 'Toiletries', ownerName: 'Hannah Kim', quantity: 1, unit: 'Bottle', minStock: 2, expiryDate: offsetDate(180), addedDate: offsetDate(-1), notes: 'Bathroom cabinet' },
+        { id: 7, name: 'Whole Wheat Bread', category: 'Bakery', ownerName: 'Marcus Reid', quantity: 1, unit: 'Loaf', minStock: 1, expiryDate: offsetDate(4), addedDate: offsetDate(-2), notes: '' }
+      ],
+
+      async getUsers() {
+        return [...this.users];
+      },
+
+      async toggleUserStatus(userId) {
+        const u = this.users.find((x) => x.id === userId);
+        if (u) u.status = u.status === 'Active' ? 'Inactive' : 'Active';
+        return u;
+      },
+
+      async deleteUser(userId) {
+        this.users = this.users.filter((x) => x.id !== userId);
+        return { deleted: true };
+      },
+
+      async getProducts() {
+        return [...this.products];
+      }
+    };
+
+    let allUsers = [];
+    let allProducts = [];
+
+    function updateStats() {
+      const activeCount = allUsers.filter((u) => u.status === 'Active').length;
+      const inactiveCount = allUsers.filter((u) => u.status !== 'Active').length;
+
+      document.getElementById('statTotalUsers').textContent = allUsers.length;
+      document.getElementById('statActiveUsers').textContent = activeCount;
+      document.getElementById('statInactiveUsers').textContent = inactiveCount;
+    }
+
+    function renderUsers() {
+      const q = document.getElementById('userSearchInput').value.trim().toLowerCase();
+      const filtered = allUsers.filter((u) =>
+        !q || u.name.toLowerCase().includes(q) || u.email.toLowerCase().includes(q) || u.id.toLowerCase().includes(q)
+      );
+
+      const tbody = document.getElementById('usersTableBody');
+      if (!filtered.length) {
+        tbody.innerHTML = `<tr><td colspan="6" class="text-center py-4 text-muted">No matching users found.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map((u) => {
+        const initials = u.name.split(' ').map((n) => n[0]).join('').slice(0, 2).toUpperCase();
+        return `
+        <tr>
+          <td>
+            <div class="d-flex align-items-center gap-2">
+              <div class="ub-avatar flex-shrink-0" style="width: 32px; height: 32px; font-size: 0.75rem;">${initials}</div>
+              <div>
+                <div class="fw-medium">${escapeHtml(u.name)}</div>
+                <div class="small text-muted">${escapeHtml(u.email)}</div>
+              </div>
+            </div>
+          </td>
+          <td class="text-muted">${formatDate(u.joinedDate)}</td>
+          <td>
+            <span class="ub-badge ${u.status === 'Active' ? 'ub-badge-success' : 'ub-badge-neutral'}">
+              ${escapeHtml(u.status)}
+            </span>
+          </td>
+          <td class="text-end text-nowrap">
+            <button class="btn btn-light btn-sm me-1 view-user-btn" style="box-shadow: none; border-radius: 6px;" data-id="${u.id}" title="View details">
+              <i class="bi bi-eye"></i>
+            </button>
+            <button class="btn btn-light btn-sm me-1 toggle-user-btn" style="box-shadow: none; border-radius: 6px;" data-id="${u.id}" title="${u.status === 'Active' ? 'Deactivate' : 'Activate'}">
+              <i class="bi ${u.status === 'Active' ? 'bi-person-dash' : 'bi-person-check'}"></i>
+            </button>
+            <button class="btn btn-light btn-sm text-danger delete-user-btn" style="box-shadow: none; border-radius: 6px;" data-id="${u.id}" data-name="${escapeHtml(u.name)}" title="Delete user">
+              <i class="bi bi-trash"></i>
+            </button>
+          </td>
+        </tr>
+      `;
+      }).join('');
+
+      tbody.querySelectorAll('.view-user-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const u = allUsers.find((x) => x.id === btn.dataset.id);
+          if (!u) return;
+          const userProducts = allProducts.filter((p) => p.ownerName === u.name).length;
+          document.getElementById('userDetailsBody').innerHTML = `
+            <dl class="row mb-0 small">
+              <dt class="col-4 text-muted">User ID</dt><dd class="col-8 fw-medium">${escapeHtml(u.id)}</dd>
+              <dt class="col-4 text-muted">Full Name</dt><dd class="col-8">${escapeHtml(u.name)}</dd>
+              <dt class="col-4 text-muted">Email</dt><dd class="col-8">${escapeHtml(u.email)}</dd>
+              <dt class="col-4 text-muted">Household</dt><dd class="col-8">${escapeHtml(u.household)}</dd>
+              <dt class="col-4 text-muted">Joined</dt><dd class="col-8">${formatDate(u.joinedDate)}</dd>
+              <dt class="col-4 text-muted">Status</dt><dd class="col-8">${escapeHtml(u.status)}</dd>
+              <dt class="col-4 text-muted">Products</dt><dd class="col-8">${userProducts} tracked items</dd>
+            </dl>
+          `;
+          new window.bootstrap.Modal(document.getElementById('userDetailsModal')).show();
+        });
+      });
+
+      tbody.querySelectorAll('.toggle-user-btn').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          const updated = await AdminApi.toggleUserStatus(btn.dataset.id);
+          allUsers = await AdminApi.getUsers();
+          renderUsers();
+          showToast(`User ${updated.name} is now ${updated.status}`);
+        });
+      });
+
+      tbody.querySelectorAll('.delete-user-btn').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          const confirmed = await confirmAction({
+            title: 'Delete User',
+            message: `Remove "${btn.dataset.name}" from BeforeUse?`,
+            confirmText: 'Delete'
+          });
+          if (!confirmed) return;
+          await AdminApi.deleteUser(btn.dataset.id);
+          allUsers = await AdminApi.getUsers();
+          updateStats();
+          renderUsers();
+          renderActivities();
+          showToast('User deleted');
+        });
+      });
+    }
+
+    function renderProducts() {
+      const q = document.getElementById('productSearchInput').value.trim().toLowerCase();
+      const cat = document.getElementById('productCategoryFilter').value;
+
+      const filtered = allProducts.filter((p) => {
+        const matchesQ = !q || p.name.toLowerCase().includes(q) || p.ownerName.toLowerCase().includes(q);
+        const matchesCat = !cat || p.category === cat;
+        return matchesQ && matchesCat;
+      });
+
+      const tbody = document.getElementById('productsTableBody');
+      if (!filtered.length) {
+        tbody.innerHTML = `<tr><td colspan="6" class="text-center py-4 text-muted">No matching products found.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map((p) => `
+        <tr style="cursor: pointer;" class="product-row" data-id="${p.id}">
+          <td class="fw-medium">${escapeHtml(p.name)}</td>
+          <td class="text-muted">${escapeHtml(p.category)}</td>
+          <td>${escapeHtml(p.ownerName)}</td>
+          <td>${p.quantity} ${escapeHtml(p.unit)}</td>
+          <td>${formatDate(p.expiryDate)}</td>
+          <td>${getExpiryBadge(p.expiryDate)}</td>
+        </tr>
+      `).join('');
+
+      tbody.querySelectorAll('.product-row').forEach((row) => {
+        row.addEventListener('click', () => {
+          const p = allProducts.find((x) => String(x.id) === String(row.dataset.id));
+          if (!p) return;
+          document.getElementById('productDetailsBody').innerHTML = `
+            <dl class="row mb-0 small">
+              <dt class="col-4 text-muted">Product</dt><dd class="col-8 fw-medium">${escapeHtml(p.name)}</dd>
+              <dt class="col-4 text-muted">Category</dt><dd class="col-8">${escapeHtml(p.category)}</dd>
+              <dt class="col-4 text-muted">Owner</dt><dd class="col-8">${escapeHtml(p.ownerName)}</dd>
+              <dt class="col-4 text-muted">Quantity</dt><dd class="col-8">${p.quantity} ${escapeHtml(p.unit)} (Min: ${p.minStock})</dd>
+              <dt class="col-4 text-muted">Expiry Date</dt><dd class="col-8">${formatDate(p.expiryDate)} ${getExpiryBadge(p.expiryDate)}</dd>
+              <dt class="col-4 text-muted">Notes</dt><dd class="col-8">${escapeHtml(p.notes || '—')}</dd>
+            </dl>
+          `;
+          new window.bootstrap.Modal(document.getElementById('productDetailsModal')).show();
+        });
+      });
+    }
+
+    function renderActivities() {
+      const recentUsers = [...allUsers].sort((a, b) => new Date(b.joinedDate) - new Date(a.joinedDate)).slice(0, 4);
+      document.getElementById('recentUsersList').innerHTML = recentUsers.length
+        ? `<div class="list-group list-group-flush">${recentUsers.map((u) => `
+            <div class="list-group-item px-3 py-2 d-flex justify-content-between align-items-center small">
+              <div><div class="fw-medium">${escapeHtml(u.name)}</div><div class="text-muted">${escapeHtml(u.email)}</div></div>
+              <span class="text-muted">${formatDate(u.joinedDate)}</span>
+            </div>`).join('')}</div>`
+        : `<div class="p-4 text-center text-muted small">No recent users.</div>`;
+
+      const recentProducts = [...allProducts].sort((a, b) => new Date(b.addedDate) - new Date(a.addedDate)).slice(0, 4);
+      document.getElementById('recentProductsList').innerHTML = recentProducts.length
+        ? `<div class="list-group list-group-flush">${recentProducts.map((p) => `
+            <div class="list-group-item px-3 py-2 d-flex justify-content-between align-items-center small">
+              <div><div class="fw-medium">${escapeHtml(p.name)}</div><div class="text-muted">${escapeHtml(p.ownerName)}</div></div>
+              <span class="text-muted">${formatDate(p.addedDate)}</span>
+            </div>`).join('')}</div>`
+        : `<div class="p-4 text-center text-muted small">No recent products.</div>`;
+
+      const expiredProducts = allProducts.filter((p) => getDaysUntilExpiry(p.expiryDate) < 0).slice(0, 4);
+      document.getElementById('recentExpiredList').innerHTML = expiredProducts.length
+        ? `<div class="list-group list-group-flush">${expiredProducts.map((p) => `
+            <div class="list-group-item px-3 py-2 d-flex justify-content-between align-items-center small">
+              <div><div class="fw-medium">${escapeHtml(p.name)}</div><div class="text-muted">${escapeHtml(p.ownerName)}</div></div>
+              ${getExpiryBadge(p.expiryDate)}
+            </div>`).join('')}</div>`
+        : `<div class="p-4 text-center text-muted small">No expired products.</div>`;
+    }
+
+    function renderRecentUsers() {
+      const recent = [...allUsers].sort((a, b) => new Date(b.joinedDate) - new Date(a.joinedDate)).slice(0, 5);
+      document.getElementById('recentUsersList').innerHTML = `
+        <div class="list-group list-group-flush">
+          ${recent.map((u) => {
+            const initials = u.name.split(' ').map((n) => n[0]).join('').slice(0, 2).toUpperCase();
+            return `
+              <div class="list-group-item px-3 py-3 d-flex justify-content-between align-items-center gap-2">
+                <div class="d-flex align-items-center gap-2 text-truncate">
+                  <div class="ub-avatar flex-shrink-0" style="width: 32px; height: 32px; font-size: 0.75rem;">${initials}</div>
+                  <div class="text-truncate">
+                    <div class="fw-medium small text-truncate">${escapeHtml(u.name)}</div>
+                    <div class="text-muted text-truncate" style="font-size: 0.75rem;">${escapeHtml(u.email)}</div>
+                  </div>
+                </div>
+                <span class="text-muted small flex-shrink-0">${formatDate(u.joinedDate)}</span>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    function renderChart() {
+      const ctx = document.getElementById('userGrowthChart');
+      if (!ctx || !window.Chart) return;
+      new window.Chart(ctx, {
+        type: 'line',
+        data: {
+          labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+          datasets: [{
+            label: 'Active Users',
+            data: [18, 24, 21, 29, 26, 34, 38],
+            borderColor: '#1f7a4c',
+            backgroundColor: 'rgba(31, 122, 76, 0.1)',
+            borderWidth: 2.5,
+            fill: true,
+            tension: 0.38,
+            pointBackgroundColor: '#1f7a4c',
+            pointRadius: 4,
+            pointHoverRadius: 6
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false }
+          },
+          scales: {
+            y: {
+              beginAtZero: true,
+              grid: { color: '#eef2f0' },
+              ticks: { color: '#5c6b64', font: { size: 11 } }
+            },
+            x: {
+              grid: { display: false },
+              ticks: { color: '#5c6b64', font: { size: 11 } }
+            }
+          }
+        }
+      });
+    }
+
+    async function init() {
+      allUsers = await AdminApi.getUsers();
+      updateStats();
+      renderUsers();
+      renderChart();
+    }
+
+    document.getElementById('userSearchInput').addEventListener('input', renderUsers);
+    document.getElementById('adminLogoutBtn').addEventListener('click', () => {
+      window.location.href = 'login.html';
+    });
+
+    document.querySelectorAll('.ub-sidebar-nav .ub-nav-link[data-tab]').forEach((link) => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        document.querySelectorAll('.ub-sidebar-nav .ub-nav-link').forEach((l) => l.classList.remove('active'));
+        link.classList.add('active');
+        const target = link.dataset.tab;
+        document.getElementById('overviewTab').classList.toggle('d-none', target !== 'overviewTab');
+        document.getElementById('usersTab').classList.toggle('d-none', target !== 'usersTab');
+      });
+    });
+
+    init();
+  </script>
+</body>
+</html>
