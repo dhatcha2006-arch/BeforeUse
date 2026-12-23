@@ -6,55 +6,72 @@
   <title>Create Account — BeforeUse</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
-  <link href="../static/css/styles.css" rel="stylesheet" />
+  <link href="../static/css/styles.css?v=7" rel="stylesheet" />
 </head>
 <body>
   <div class="ub-auth-wrapper">
-    <div class="ub-auth-card">
-      <div class="text-center mb-4">
-        <a href="index.html" class="d-inline-flex align-items-center gap-2 text-dark fw-bold fs-5 mb-2">
-          <img src="../static/images/logo.svg" alt="BeforeUse logo" width="32" height="32" />
+    <div class="ub-uiverse-form-container">
+      <div class="text-center mb-2">
+        <a href="index.html" class="d-inline-flex align-items-center gap-2 text-dark fw-bold fs-5">
+          <span class="ub-logo-orb">
+            <span class="ub-bloom-container">
+              <span class="ub-orb-main">
+                <span class="ub-orb-inner">
+                  <span class="ub-orb-back"></span>
+                  <span class="ub-orb-front">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="ub-orb-svg" viewBox="0 0 512 512">
+                      <path d="M459.37 151.716c.325 4.548.325 9.097.325 13.645 0 138.72-105.583 298.558-298.558 298.558-59.452 0-114.68-17.219-161.137-47.106 8.447.974 16.568 1.299 25.34 1.299 49.055 0 94.213-16.568 130.274-44.832-46.132-.975-84.792-31.188-98.112-72.772 6.498.974 12.995 1.624 19.818 1.624 9.421 0 18.843-1.3 27.614-3.573-48.081-9.747-84.143-51.98-84.143-102.985v-1.299c13.969 7.797 30.214 12.67 47.431 13.319-28.264-18.843-46.781-51.005-46.781-87.391 0-19.492 5.197-37.36 14.294-52.954 51.655 63.675 129.3 105.258 216.365 109.807-1.624-7.797-2.599-15.918-2.599-24.04 0-57.828 46.782-104.934 104.934-104.934 30.213 0 57.502 12.67 76.67 33.137 23.715-4.548 46.456-13.32 66.599-25.34-7.798 24.366-24.366 44.833-46.132 57.827 21.117-2.273 41.584-8.122 60.426-16.243-14.292 20.791-32.161 39.308-52.628 54.253z"></path>
+                    </svg>
+                  </span>
+                </span>
+                <span class="ub-orb-glass"></span>
+              </span>
+            </span>
+          </span>
           <span>BeforeUse</span>
         </a>
-        <h1 class="h4 fw-bold mb-1">Create your account</h1>
-        <p class="text-muted small mb-0">Start tracking household products and expiry dates</p>
       </div>
+      <p class="ub-uiverse-title">Create account</p>
 
       <div id="registerAlert" class="alert alert-danger d-none small py-2" role="alert"></div>
 
-      <form id="registerForm" novalidate>
-        <div class="mb-3">
-          <label for="regName" class="form-label">Full name</label>
-          <input type="text" class="form-control" id="regName" required />
-          <div class="invalid-feedback">Please enter your full name.</div>
+      <form id="registerForm" class="ub-uiverse-form" novalidate>
+        <div>
+          <label for="regName" class="form-label ps-2 mb-1">Full name</label>
+          <input type="text" class="ub-uiverse-input" id="regName" required />
+          <div class="invalid-feedback ps-2">Please enter your full name.</div>
         </div>
-        <div class="mb-3">
-          <label for="regHousehold" class="form-label">Household name</label>
-          <input type="text" class="form-control" id="regHousehold" />
+
+        <div>
+          <label for="regHousehold" class="form-label ps-2 mb-1">Household name</label>
+          <input type="text" class="ub-uiverse-input" id="regHousehold" />
         </div>
-        <div class="mb-3">
-          <label for="regEmail" class="form-label">Email address</label>
-          <input type="email" class="form-control" id="regEmail" required />
-          <div class="invalid-feedback">Please enter a valid email address.</div>
+
+        <div>
+          <label for="regEmail" class="form-label ps-2 mb-1">Email</label>
+          <input type="email" class="ub-uiverse-input" id="regEmail" required />
+          <div class="invalid-feedback ps-2">Please enter a valid email address.</div>
         </div>
-        <div class="mb-4">
-          <label for="regPassword" class="form-label">Password</label>
-          <div class="input-group">
-            <input type="password" class="form-control" id="regPassword" minlength="6" required />
-            <button class="btn btn-light border" type="button" id="toggleRegPassword" aria-label="Show password">
+
+        <div>
+          <label for="regPassword" class="form-label ps-2 mb-1">Password</label>
+          <div class="ub-uiverse-pw-wrap">
+            <input type="password" class="ub-uiverse-input" id="regPassword" minlength="6" required />
+            <button type="button" class="ub-uiverse-pw-toggle" id="toggleRegPassword" aria-label="Show password">
               <i class="bi bi-eye"></i>
             </button>
-            <div class="invalid-feedback">Password must be at least 6 characters.</div>
           </div>
+          <div class="invalid-feedback ps-2">Password must be at least 6 characters.</div>
         </div>
-        <button type="submit" class="btn btn-primary w-100" id="registerSubmitBtn">Create account</button>
+
+        <button type="submit" class="ub-uiverse-submit-btn mt-1" id="registerSubmitBtn">Sign up</button>
       </form>
 
-      <p class="text-center text-muted small mt-4 mb-0">
-        Already have an account? <a href="login.html" class="fw-medium">Sign in</a>
+      <p class="ub-uiverse-signup-label">
+        Already have an account?<a href="login.html" class="ub-uiverse-signup-link">Log in</a>
       </p>
     </div>
   </div>
@@ -88,11 +105,11 @@
         name: document.getElementById('regName').value.trim(),
         householdName: document.getElementById('regHousehold').value.trim(),
         email: document.getElementById('regEmail').value.trim(),
-        password: document.getElementById('regPassword').value
+        password: regPasswordInput.value
       };
 
       submitBtn.disabled = true;
-      submitBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Creating account...';
+      submitBtn.textContent = 'Creating account...';
 
       try {
         await ApiService.register(payload);
@@ -101,7 +118,7 @@
         alertBox.textContent = err.message || 'Registration failed. Please try again.';
         alertBox.classList.remove('d-none');
         submitBtn.disabled = false;
-        submitBtn.textContent = 'Create account';
+        submitBtn.textContent = 'Sign up';
       }
     });
   </script>
