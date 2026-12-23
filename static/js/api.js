@@ -195,6 +195,8 @@ export const ApiService = {
     user.email = email;
     localStorage.setItem(STORAGE_KEYS.USER, JSON.stringify(user));
     localStorage.setItem(STORAGE_KEYS.TOKEN, 'mock-jwt-token');
+    localStorage.setItem(STORAGE_KEYS.PRODUCTS, JSON.stringify([]));
+    localStorage.setItem(STORAGE_KEYS.SHOPPING, JSON.stringify([]));
     return { user, token: 'mock-jwt-token' };
   },
 
@@ -216,6 +218,8 @@ export const ApiService = {
     };
     localStorage.setItem(STORAGE_KEYS.USER, JSON.stringify(user));
     localStorage.setItem(STORAGE_KEYS.TOKEN, 'mock-jwt-token');
+    localStorage.setItem(STORAGE_KEYS.PRODUCTS, JSON.stringify([]));
+    localStorage.setItem(STORAGE_KEYS.SHOPPING, JSON.stringify([]));
     return { user, token: 'mock-jwt-token' };
   },
 
