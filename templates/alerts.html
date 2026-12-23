@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Expiry &amp; Stock Alerts — BeforeUse</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <link href="../static/css/styles.css" rel="stylesheet" />
+</head>
+<body>
+  <div class="ub-app-wrapper">
+    <aside class="ub-sidebar" id="ubSidebar">
+      <a href="dashboard.html" class="ub-sidebar-brand">
+        <img src="../static/images/logo.svg" alt="BeforeUse" width="28" height="28" />
+        <span>BeforeUse</span>
+      </a>
+      <nav class="ub-sidebar-nav">
+        <div class="ub-nav-section-label">Workspace</div>
+        <a href="dashboard.html" class="ub-nav-link" data-page="dashboard"><i class="bi bi-grid"></i><span>Dashboard</span></a>
+        <a href="products.html" class="ub-nav-link" data-page="products"><i class="bi bi-box-seam"></i><span>Products</span></a>
+        <a href="alerts.html" class="ub-nav-link" data-page="alerts"><i class="bi bi-bell"></i><span>Expiry Alerts</span></a>
+        <a href="shopping-list.html" class="ub-nav-link" data-page="shopping-list"><i class="bi bi-cart3"></i><span>Shopping List</span></a>
+        <div class="ub-nav-section-label mt-3">Account</div>
+        <a href="profile.html" class="ub-nav-link" data-page="profile"><i class="bi bi-person-gear"></i><span>Profile &amp; Settings</span></a>
+      </nav>
+      <div class="ub-sidebar-footer d-flex align-items-center justify-content-between gap-2">
+        <a href="profile.html" class="d-flex align-items-center gap-2 text-dark text-truncate">
+          <div class="ub-avatar" id="ubUserAvatar">CB</div>
+          <div class="small text-truncate">
+            <div class="fw-semibold text-truncate" id="ubUserName">Clara Bennett</div>
+            <div class="text-muted" style="font-size: 0.75rem;">Household Admin</div>
+          </div>
+        </a>
+        <button type="button" class="btn btn-light btn-sm text-danger flex-shrink-0" id="ubSidebarLogout" title="Sign out" aria-label="Sign out">
+          <i class="bi bi-box-arrow-right"></i>
+        </button>
+      </div>
+    </aside>
+    <div class="ub-sidebar-backdrop" id="ubSidebarBackdrop"></div>
+
+    <div class="ub-main-content">
+      <header class="ub-topbar">
+        <div class="d-flex align-items-center gap-3">
+          <button class="btn btn-light btn-sm d-lg-none" id="ubSidebarToggle" aria-label="Toggle menu">
+            <i class="bi bi-list fs-5"></i>
+          </button>
+          <h1 class="h5 mb-0 fw-semibold">Expiry &amp; Stock Alerts</h1>
+        </div>
+        <a href="shopping-list.html" class="btn btn-light btn-sm">
+          <i class="bi bi-cart3 me-1"></i> Open Shopping List
+        </a>
+      </header>
+
+      <main class="ub-page-body">
+        <div class="row g-4">
+          <!-- Already Expired -->
+          <div class="col-12">
+            <div class="ub-card">
+              <div class="ub-card-header">
+                <div class="d-flex align-items-center gap-2">
+                  <span class="ub-badge ub-badge-danger"><i class="bi bi-exclamation-octagon"></i> Expired</span>
+                  <h2 class="h6 mb-0 fw-semibold">Already Expired</h2>
+                </div>
+                <span class="text-muted small" id="expiredCount">0 items</span>
+              </div>
+              <div class="ub-card-body p-0" id="expiredContainer"></div>
+            </div>
+          </div>
+
+          <!-- Expiring within 7 days -->
+          <div class="col-lg-6">
+            <div class="ub-card h-100">
+              <div class="ub-card-header">
+                <div class="d-flex align-items-center gap-2">
+                  <span class="ub-badge ub-badge-warning"><i class="bi bi-clock"></i> 7 Days</span>
+                  <h2 class="h6 mb-0 fw-semibold">Expiring Within 7 Days</h2>
+                </div>
+                <span class="text-muted small" id="within7Count">0 items</span>
+              </div>
+              <div class="ub-card-body p-0" id="within7Container"></div>
+            </div>
+          </div>
+
+          <!-- Expiring within 30 days -->
+          <div class="col-lg-6">
+            <div class="ub-card h-100">
+              <div class="ub-card-header">
+                <div class="d-flex align-items-center gap-2">
+                  <span class="ub-badge ub-badge-neutral"><i class="bi bi-calendar3"></i> 30 Days</span>
+                  <h2 class="h6 mb-0 fw-semibold">Expiring Within 30 Days</h2>
+                </div>
+                <span class="text-muted small" id="within30Count">0 items</span>
+              </div>
+              <div class="ub-card-body p-0" id="within30Container"></div>
+            </div>
+          </div>
+
+          <!-- Low Stock -->
+          <div class="col-12">
+            <div class="ub-card">
+              <div class="ub-card-header">
+                <div class="d-flex align-items-center gap-2">
+                  <span class="ub-badge ub-badge-warning"><i class="bi bi-arrow-down-circle"></i> Low Stock</span>
+                  <h2 class="h6 mb-0 fw-semibold">Low-Stock Products</h2>
+                </div>
+                <span class="text-muted small" id="lowStockCount">0 items</span>
+              </div>
+              <div class="ub-card-body p-0" id="lowStockContainer"></div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script type="module">
+    import { ApiService } from '../static/js/api.js';
+    import { initAppShell, getExpiryBadge, formatDate, escapeHtml, showToast } from '../static/js/app.js';
+
+    initAppShell('alerts');
+
+    function renderList(containerId, items, emptyText, showAddToShop = false) {
+      const container = document.getElementById(containerId);
+      if (!items.length) {
+        container.innerHTML = `<div class="p-4 text-center text-muted small">${emptyText}</div>`;
+        return;
+      }
+
+      container.innerHTML = `
+        <div class="list-group list-group-flush">
+          ${items.map((p) => `
+            <div class="list-group-item px-3 py-3 d-flex flex-wrap justify-content-between align-items-center gap-2">
+              <div>
+                <div class="fw-medium">${escapeHtml(p.name)}</div>
+                <div class="small text-muted">
+                  ${escapeHtml(p.category)} &middot; Qty: ${p.quantity} ${escapeHtml(p.unit)} &middot; Expires ${formatDate(p.expiryDate)}
+                </div>
+              </div>
+              <div class="d-flex align-items-center gap-2">
+                ${getExpiryBadge(p.expiryDate)}
+                ${showAddToShop ? `<button class="btn btn-light btn-sm add-shop-btn" data-name="${escapeHtml(p.name)}" data-cat="${escapeHtml(p.category)}" title="Add to shopping list"><i class="bi bi-cart-plus"></i></button>` : ''}
+                <a href="product-form.html?id=${p.id}" class="btn btn-light btn-sm" title="Edit product"><i class="bi bi-pencil"></i></a>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+
+      container.querySelectorAll('.add-shop-btn').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          await ApiService.addShoppingItem({
+            name: btn.dataset.name,
+            quantity: '1',
+            category: btn.dataset.cat
+          });
+          showToast(`Added "${btn.dataset.name}" to shopping list`);
+        });
+      });
+    }
+
+    async function loadAlerts() {
+      const alerts = await ApiService.getAlerts();
+      document.getElementById('expiredCount').textContent = `${alerts.expired.length} item${alerts.expired.length === 1 ? '' : 's'}`;
+      document.getElementById('within7Count').textContent = `${alerts.within7Days.length} item${alerts.within7Days.length === 1 ? '' : 's'}`;
+      document.getElementById('within30Count').textContent = `${alerts.within30Days.length} item${alerts.within30Days.length === 1 ? '' : 's'}`;
+      document.getElementById('lowStockCount').textContent = `${alerts.lowStock.length} item${alerts.lowStock.length === 1 ? '' : 's'}`;
+
+      renderList('expiredContainer', alerts.expired, 'No expired products. Great job!', true);
+      renderList('within7Container', alerts.within7Days, 'No products expiring in the next 7 days.', true);
+      renderList('within30Container', alerts.within30Days, 'No products expiring within 30 days.', false);
+      renderList('lowStockContainer', alerts.lowStock, 'All products are above minimum stock levels.', true);
+    }
+
+    loadAlerts();
+  </script>
+</body>
+</html>
